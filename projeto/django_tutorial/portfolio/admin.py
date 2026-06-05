@@ -1,17 +1,11 @@
 from django.contrib import admin
-from .models import dadosPessoais, projeto, certificado
+from .models import projeto, certificado
+from core.models import Pessoal
 
+@admin.register(Pessoal)
+class PessoalAdmin(admin.ModelAdmin):
+    list_display = ('nome', 'curso', 'usuario')
 
-
-
-@admin.register(dadosPessoais)
-class DadosPessoaisAdmin(admin.ModelAdmin):
-
-    def has_add_permission(self, request):
-            if dadosPessoais.objects.exists():
-                return False
-            return True
-    
 @admin.register(projeto)
 class ProjetoAdmin(admin.ModelAdmin):
      
